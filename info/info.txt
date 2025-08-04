@@ -1,0 +1,16 @@
+bkt name : chatwithpdf_demo_bkt
+
+
+
+docker build -t pdf_reader_admin .
+docker run -p 8083:8083 -it pdf_reader_admin
+
+docker run -e BUCKET_NAME=chatwithpdf-demo-bkt -v //c/Users/dgw1233/.aws:/root/.aws -p 8083:8083 -it pdf_reader_admin
+
+
+
+docker build -t pdf_reader_client .
+
+docker run -e BUCKET_NAME=chatwithpdf-demo-bkt -v //c/Users/dgw1233/.aws:/root/.aws -p 8084:8084 -it pdf_reader_client
+
+
